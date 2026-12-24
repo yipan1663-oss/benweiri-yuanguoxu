@@ -100,7 +100,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <div class="rich-card"><h3>产地与特点</h3><p>产地福建宁德，山区昼夜温差大，菌菇慢慢长、香气足。天然香菇与椴木香菇两种。本味日只做 0添加、无农药的干货，干燥封存，锁住山里的味道。</p></div>
 <div class="rich-card"><h3>泡发方法</h3><p>温水泡发 30 分钟，泡发水澄清入菜提鲜。干菌菇先冲洗去沙再泡发；泡发水澄清后取上层清液入汤，是汤底的精华，别倒掉。</p></div>
 <div class="rich-card"><h3>推荐做法</h3><p>炖鸡、炒青菜、做馅；椴木香菇香气更浓。菌菇汤讲究简约调味：肉类先炖半熟再下菌菇，小火慢煲，出锅前加盐即可，不必加味精。</p></div>
-<div class="rich-card"><h3>挑选与保存</h3><p>菌盖厚实、香气浓者佳；密封避光保存。开封后扎紧袋口，放在阴凉干燥处，远离潮气与异味。</p></div>
+<div class="rich-card"><h3>营养亮点</h3><p>香菇含植物蛋白与膳食纤维，天然香菇清香、椴木香菇香气更浓。炖鸡、炒青菜、做馅提鲜都靠它。本品为普通食品，以上为营养与吃法介绍，不代表保健或治疗功效；饮食贵在均衡多样。</p></div> <div class="rich-card"><h3>挑选与保存</h3><p>菌盖厚实、香气浓者佳；密封避光保存。开封后扎紧袋口，放在阴凉干燥处，远离潮气与异味。</p></div>
 </div></section>
 </main>
 <div class="scrim" id="scrim"></div>
@@ -113,7 +113,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <button class="checkout-btn" id="toOrder">生成订单 →</button></footer></div>
 <div class="orderbox" id="orderView">
 <button class="backlink" id="backToCart">← 返回果篮</button>
-<h4>填写收货信息</h4><p>信息只会出现在你生成的订单文字里，由你亲手发给店主，本页不会保存。</p>
+<h4>填写收货信息</h4><p>信息只会出现在你生成的订单文字里，由你亲手发给店主。注册时填写的收货信息保存在本机浏览器，下单时自动填入。</p>
 <label for="fName">收货人姓名</label><input id="fName" type="text" placeholder="如：陈小满" autocomplete="name">
 <label for="fPhone">手机号码</label><input id="fPhone" type="tel" placeholder="用于快递联系" autocomplete="tel">
 <label for="fAddr">收货地址</label><textarea id="fAddr" rows="2" placeholder="省 / 市 / 区 + 街道门牌"></textarea>
@@ -237,4 +237,4 @@ document.getElementById("addBtn").addEventListener("click",function(){
  addToCart(PRODUCT.id,PRODUCT.name,s.label,s.price,thumb,qtySel); });
 paintBuy(); renderCart();
 </script>
-</body></html>
+<script>(function(){try{var u=JSON.parse(localStorage.getItem("benweiri-user")||"null");if(u&&u.address){var m={fName:u.address.name,fPhone:u.address.phone,fAddr:u.address.addr};for(var id in m){var el=document.getElementById(id);if(el&&m[id]&&!el.value)el.value=m[id];}}}catch(e){}})();</script></body></html>
