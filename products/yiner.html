@@ -89,17 +89,17 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <div class="row"><b>产品</b><span>银耳</span></div>
 <div class="row"><b>产地</b><span>福建宁德</span></div>
 <div class="row"><b>添加</b><span>0添加</span></div>
-<div class="row"><b>种植</b><span>无农药</span></div><div class="row price-row"><b>银耳</b><span>¥42 / 斤</span></div><div class="row price-row"><b>椴木银耳</b><span>¥52.5 / 斤</span></div><div class="row price-row"><b>银耳 1包</b><span>¥34.5 / 包</span></div><div class="row price-row"><b>银耳整台</b><span>¥72 / 台</span></div>
+<div class="row"><b>种植</b><span>无农药</span></div><div class="row price-row"><b>银耳 1斤装</b><span>¥42 / 斤</span></div><div class="row price-row"><b>椴木银耳 1斤装</b><span>¥52.5 / 斤</span></div>
 <div class="row"><b>推荐吃法</b><span>银耳羹、糖水、凉拌</span></div>
 <div class="row"><b>保存</b><span>阴凉干燥处密封保存，防潮防虫</span></div>
-<div class="buybox"><div class="specs"><button type="button" class="spec on" data-spec="0">银耳 1斤<small>散装</small></button><button type="button" class="spec" data-spec="1">椴木银耳<small>1 斤装</small></button><button type="button" class="spec" data-spec="2">银耳 1包<small>小包装</small></button><button type="button" class="spec" data-spec="3">银耳整台<small>整台装</small></button></div><div class="buyrow"><div class="buyprice" id="buyPrice">¥42<small> / 银耳 1斤</small></div><span class="qty"><button type="button" id="qtyMinus" aria-label="减少">−</button><output id="buyQty">1</output><button type="button" id="qtyPlus" aria-label="增加">+</button></span><button type="button" class="addbtn" id="addBtn">加入果篮</button></div></div><a class="btn" href="../index.html#ningde">返回宁德山珍</a>
-<p class="note">价格按斤计（银耳包/台除外），下单前请先咨询库存与运费。</p></div></div>
+<div class="buybox"><div class="specs"><button type="button" class="spec on" data-spec="0">银耳 1斤装<small>散装</small></button><button type="button" class="spec" data-spec="1">椴木银耳 1斤装<small>椴木</small></button></div><div class="buyrow"><div class="buyprice" id="buyPrice">¥42<small> / 银耳 1斤装</small></div><span class="qty"><button type="button" id="qtyMinus" aria-label="减少">−</button><output id="buyQty">1</output><button type="button" id="qtyPlus" aria-label="增加">+</button></span><button type="button" class="addbtn" id="addBtn">加入果篮</button></div></div><a class="btn" href="../index.html#ningde">返回宁德山珍</a>
+<p class="note">价格按斤计，下单前请先咨询库存与运费。</p></div></div>
 <section class="rich"><div class="sec-k">NINGDE — 福建宁德 · 0添加 · 无农药</div>
 <h2>银耳，怎么吃才不辜负</h2>
 <div class="rich-grid">
 <div class="rich-card"><h3>产地与特点</h3><p>产地福建宁德，山区昼夜温差大，菌菇慢慢长、香气足。朵大肉厚、出胶丰富。本味日只做 0添加、无农药的干货，干燥封存，锁住山里的味道。</p></div>
 <div class="rich-card"><h3>泡发方法</h3><p>冷水泡发 1–2 小时，撕小朵去根部黄蒂。干菌菇先冲洗去沙再泡发；泡发水澄清后取上层清液入汤，是汤底的精华，别倒掉。</p></div>
-<div class="rich-card"><h3>推荐做法</h3><p>银耳莲子羹：小火慢炖出胶，加红枣枸杞。菌菇汤讲究简约调味：肉类先炖半熟再下菌菇，小火慢煲，出锅前加盐即可，不必加味精。</p></div>
+<div class="rich-card"><h3>推荐做法</h3><p>银耳宁莲子羹：小火慢炖出胶，加红枣枸杞。菌菇汤讲究简约调味：肉类先炖半熟再下菌菇，小火慢煲，出锅前加盐即可，不必加味精。</p></div>
 <div class="rich-card"><h3>挑选与保存</h3><p>色泽微黄自然者佳，过白慎选；密封干燥保存。开封后扎紧袋口，放在阴凉干燥处，远离潮气与异味。</p></div>
 </div></section>
 </main>
@@ -128,7 +128,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 
 <script>
 "use strict";
-var PRODUCT = {"id": "m-yiner", "name": "银耳", "specs": [{"label": "银耳 1斤", "sub": "散装", "price": 42}, {"label": "椴木银耳", "sub": "1 斤装", "price": 52.5}, {"label": "银耳 1包", "sub": "小包装", "price": 34.5}, {"label": "银耳整台", "sub": "整台装", "price": 72}]};
+var PRODUCT = {"id": "m-yiner", "name": "银耳", "specs": [{"label": "银耳 1斤装", "sub": "散装", "price": 42}, {"label": "椴木银耳 1斤装", "sub": "椴木", "price": 52.5}]};
 var selSpec = 0, qtySel = 1, thumb = "";
 (function(){ var imgs=document.querySelectorAll(".photos img"); var src=(imgs[1]||imgs[0]||{}).src||"";
  if(!src) return; var im=new Image(); im.onload=function(){ try{ var c=document.createElement("canvas");
