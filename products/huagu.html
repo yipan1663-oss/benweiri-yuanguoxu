@@ -71,6 +71,14 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .ordertext.show{display:block}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--dark);color:#EFF5E9;padding:12px 22px;border-radius:999px;font-size:14px;z-index:120;transition:transform .4s;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}.toast b{color:#CDE3BC}
+
+.rich{padding:8px 0 72px}
+.rich-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.rich-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 6px 20px rgba(96,118,82,.06)}
+.rich-card h3{font-family:var(--serif);margin:0 0 10px;color:var(--dark);font-size:19px}
+.rich-card p{margin:0;color:var(--ink2);font-size:15px}
+.rich .sec-k{color:var(--deep);letter-spacing:.22em;font-size:12px;font-weight:700}
+.rich h2{font-family:var(--serif);font-size:clamp(26px,4vw,36px);margin:10px 0 22px}
 </style></head>
 <body><header><div class="wrap"><a href="../index.html#ningde">← 本味日·原果序</a><button class="cartbtn" id="cartBtn" aria-label="打开果篮">果篮 <span class="count" id="cartCount">0</span></button></div></header>
 <main class="wrap"><div class="hero"><div class="kicker">NINGDE — 福建宁德 · 山珍干货</div><h1>天然花菇</h1>
@@ -85,7 +93,16 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <div class="row"><b>推荐吃法</b><span>炖汤、焖制、宴客菜</span></div>
 <div class="row"><b>保存</b><span>阴凉干燥处密封保存，防潮防虫</span></div>
 <div class="buybox"><div class="specs"><button type="button" class="spec on" data-spec="0">1 斤装<small>干货散装</small></button><button type="button" class="spec" data-spec="1">2 斤礼盒<small>送礼装</small></button></div><div class="buyrow"><div class="buyprice" id="buyPrice">¥60<small> / 1 斤装</small></div><span class="qty"><button type="button" id="qtyMinus" aria-label="减少">−</button><output id="buyQty">1</output><button type="button" id="qtyPlus" aria-label="增加">+</button></span><button type="button" class="addbtn" id="addBtn">加入果篮</button></div></div><a class="btn" href="../index.html#ningde">返回宁德山珍</a>
-<p class="note">价格按斤计（银耳包/台除外），下单前请先咨询库存与运费。</p></div></div></main>
+<p class="note">价格按斤计（银耳包/台除外），下单前请先咨询库存与运费。</p></div></div>
+<section class="rich"><div class="sec-k">NINGDE — 福建宁德 · 0添加 · 无农药</div>
+<h2>天然花菇，怎么吃才不辜负</h2>
+<div class="rich-grid">
+<div class="rich-card"><h3>产地与特点</h3><p>产地福建宁德，山区昼夜温差大，菌菇慢慢长、香气足。菌盖裂纹如花、肉厚香浓。本味日只做 0添加、无农药的干货，干燥封存，锁住山里的味道。</p></div>
+<div class="rich-card"><h3>泡发方法</h3><p>温水泡发 30–40 分钟，整朵入菜更显档次。干菌菇先冲洗去沙再泡发；泡发水澄清后取上层清液入汤，是汤底的精华，别倒掉。</p></div>
+<div class="rich-card"><h3>推荐做法</h3><p>炖鸡、鲍汁扣花菇、煲汤；裂纹越深肉越厚。菌菇汤讲究简约调味：肉类先炖半熟再下菌菇，小火慢煲，出锅前加盐即可，不必加味精。</p></div>
+<div class="rich-card"><h3>挑选与保存</h3><p>裂纹深、朵形完整者佳；密封防潮保香。开封后扎紧袋口，放在阴凉干燥处，远离潮气与异味。</p></div>
+</div></section>
+</main>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="果篮">
 <header><div><h3>我的果篮</h3><p>确认后生成订单，发给店主即可下单</p></div>
