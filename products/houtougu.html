@@ -113,7 +113,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 <button class="checkout-btn" id="toOrder">生成订单 →</button></footer></div>
 <div class="orderbox" id="orderView">
 <button class="backlink" id="backToCart">← 返回果篮</button>
-<h4>填写收货信息</h4><p>信息只会出现在你生成的订单文字里，由你亲手发给店主，本页不会保存。</p>
+<h4>填写收货信息</h4><p>信息只会出现在你生成的订单文字里，由你亲手发给店主。注册时填写的收货信息保存在本机浏览器，下单时自动填入。</p>
 <label for="fName">收货人姓名</label><input id="fName" type="text" placeholder="如：陈小满" autocomplete="name">
 <label for="fPhone">手机号码</label><input id="fPhone" type="tel" placeholder="用于快递联系" autocomplete="tel">
 <label for="fAddr">收货地址</label><textarea id="fAddr" rows="2" placeholder="省 / 市 / 区 + 街道门牌"></textarea>
@@ -237,4 +237,4 @@ document.getElementById("addBtn").addEventListener("click",function(){
  addToCart(PRODUCT.id,PRODUCT.name,s.label,s.price,thumb,qtySel); });
 paintBuy(); renderCart();
 </script>
-</body></html>
+<script>(function(){try{var u=JSON.parse(localStorage.getItem("benweiri-user")||"null");if(u&&u.address){var m={fName:u.address.name,fPhone:u.address.phone,fAddr:u.address.addr};for(var id in m){var el=document.getElementById(id);if(el&&m[id]&&!el.value)el.value=m[id];}}}catch(e){}})();</script></body></html>
