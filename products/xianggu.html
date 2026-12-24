@@ -15,8 +15,64 @@ h1{font-family:var(--serif);font-size:clamp(36px,6vw,64px);line-height:1.25;marg
 .btn{display:inline-block;margin-top:22px;background:var(--deep);color:#fff;text-decoration:none;border-radius:999px;padding:13px 26px;font-weight:700}
 .price-row span{font-weight:700;color:#B4552D;font-size:17px}.price-hero{font-family:var(--serif);font-size:30px;font-weight:700;color:#B4552D;margin:6px 0 0}.note{color:var(--muted);font-size:13px;margin-top:14px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+/* basket (same logic as homepage) */
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.cartbtn{border:1px solid var(--line);background:#fff;color:var(--dark);border-radius:999px;padding:9px 18px;font-weight:700;font-family:var(--sans);cursor:pointer;font-size:15px}
+.cartbtn .count{display:none;background:var(--deep);color:#fff;border-radius:999px;padding:0 8px;margin-left:4px;font-size:13px}
+.cartbtn .count.show{display:inline-block}
+.cartbtn.bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.12)}}
+.buybox{margin-top:22px;border-top:1px solid #EDF0E6;padding-top:18px}
+.buybox .specs{display:flex;gap:10px;flex-wrap:wrap}
+.buybox .spec{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-family:var(--sans);font-size:15px;cursor:pointer;color:var(--ink)}
+.buybox .spec small{display:block;font-size:12px;color:var(--muted)}
+.buybox .spec.on{background:var(--deep);border-color:var(--deep);color:#fff}.buybox .spec.on small{color:#DCE8D2}
+.buyrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}
+.buyprice{font-family:var(--serif);font-size:28px;font-weight:700;color:#B4552D}
+.buyprice small{font-size:14px;color:var(--muted);font-family:var(--sans);font-weight:400}
+.qty{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:999px;padding:4px}
+.qty button{width:34px;height:34px;border-radius:50%;border:0;background:var(--pale);font-size:17px;cursor:pointer;color:var(--dark)}
+.qty output{min-width:26px;text-align:center;font-weight:700}
+.addbtn{background:var(--deep);color:#fff;border:0;border-radius:999px;padding:13px 30px;font-weight:700;font-size:16px;font-family:var(--sans);cursor:pointer}
+.addbtn:disabled{background:#B9C4B2;cursor:not-allowed}
+.scrim{position:fixed;inset:0;background:rgba(46,59,42,.38);opacity:0;pointer-events:none;transition:opacity .3s;z-index:80}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,100vw);background:var(--cream);z-index:90;transform:translateX(105%);visibility:hidden;transition:transform .42s cubic-bezier(.3,.8,.3,1),visibility 0s linear .42s;display:flex;flex-direction:column;box-shadow:-16px 0 40px rgba(0,0,0,.12)}
+.drawer.open{transform:none;visibility:visible;transition-delay:0s,0s}
+.drawer header{display:flex;align-items:center;gap:12px;padding:20px 22px 14px;border-bottom:1px solid var(--line)}
+.drawer header h3{font-family:var(--serif);font-size:21px;margin:0}.drawer header p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.drawer .x{margin-left:auto;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:17px;cursor:pointer}
+.shipbar{padding:14px 22px 4px;font-size:13px;color:var(--ink2)}.shipbar .track{height:7px;border-radius:99px;background:var(--pale);overflow:hidden;margin-top:7px}
+.shipbar .track i{display:block;height:100%;background:var(--matcha);border-radius:99px}
+.items{flex:1;overflow:auto;padding:14px 22px}
+.items .empty{text-align:center;color:var(--muted);padding:48px 0}.items .empty .big{font-size:40px}
+.item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #EDF0E6}
+.item img{width:64px;height:64px;object-fit:cover;border-radius:14px;background:var(--pale)}
+.item h4{margin:0;font-size:16px}.item .spec-t{font-size:13px;color:var(--muted)}
+.item .row2{display:flex;align-items:center;gap:12px;margin-top:8px}
+.item .qty button{width:28px;height:28px}.item .del{border:0;background:none;color:#B4552D;cursor:pointer;font-family:var(--sans)}
+.item .amt{margin-left:auto;font-weight:700;color:#B4552D;white-space:nowrap}
+.dfoot{padding:16px 22px 22px;border-top:1px solid var(--line)}
+.totals .t{display:flex;justify-content:space-between;padding:3px 0;font-size:15px}
+.totals .grand{font-size:18px;border-top:1px dashed var(--line);margin-top:8px;padding-top:10px}
+.checkout-btn{width:100%;margin-top:14px;background:var(--deep);color:#fff;border:0;border-radius:999px;padding:15px;font-size:16px;font-weight:700;font-family:var(--sans);cursor:pointer}
+.checkout-btn:disabled{background:#B9C4B2;cursor:not-allowed}
+.orderbox{display:none;flex:1;overflow:auto;padding:18px 22px 22px}.orderbox.show{display:block}
+.orderbox h4{font-family:var(--serif);font-size:19px;margin:6px 0}
+.orderbox p{font-size:13px;color:var(--muted)}
+.orderbox label{display:block;font-size:13px;font-weight:700;margin:14px 0 5px}
+.orderbox input,.orderbox textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;font-family:var(--sans);font-size:15px;background:#fff;box-sizing:border-box}
+.backlink{border:0;background:none;color:var(--muted);font-size:13.5px;padding:8px 0;cursor:pointer;font-family:var(--sans)}
+.obtns{display:flex;gap:10px;margin-top:16px}
+.obtns button{flex:1;border-radius:999px;padding:13px;font-weight:700;font-family:var(--sans);cursor:pointer;font-size:15px}
+.btn-ink{background:var(--dark);color:#fff;border:0}.btn-matcha{background:var(--deep);color:#fff;border:0}
+.btn-line{background:#fff;border:1.5px solid var(--line);color:var(--dark)}
+.ordertext{display:none;white-space:pre-wrap;background:#fff;border:1px dashed var(--line);border-radius:16px;padding:16px;margin-top:16px;font-size:14px;line-height:1.7}
+.ordertext.show{display:block}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--dark);color:#EFF5E9;padding:12px 22px;border-radius:999px;font-size:14px;z-index:120;transition:transform .4s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}.toast b{color:#CDE3BC}
 </style></head>
-<body><header><div class="wrap"><a href="../index.html#ningde">← 本味日·原果序</a></div></header>
+<body><header><div class="wrap"><a href="../index.html#ningde">← 本味日·原果序</a><button class="cartbtn" id="cartBtn" aria-label="打开果篮">果篮 <span class="count" id="cartCount">0</span></button></div></header>
 <main class="wrap"><div class="hero"><div class="kicker">NINGDE — 福建宁德 · 山珍干货</div><h1>天然香菇</h1>
 <div class="badges"><span class="badge">产地 · 福建宁德</span><span class="badge">0添加</span><span class="badge">无农药</span></div><div class="price-hero">¥57 / 斤起</div>
 <p>天然香菇干，菇香浓郁，肉质厚实。</p></div>
@@ -28,5 +84,140 @@ h1{font-family:var(--serif);font-size:clamp(36px,6vw,64px);line-height:1.25;marg
 <div class="row"><b>种植</b><span>无农药</span></div><div class="row price-row"><b>天然香菇</b><span>¥57 / 斤</span></div><div class="row price-row"><b>椴木香菇</b><span>¥78 / 斤</span></div>
 <div class="row"><b>推荐吃法</b><span>炖鸡、炒菜、煲汤</span></div>
 <div class="row"><b>保存</b><span>阴凉干燥处密封保存，防潮防虫</span></div>
-<a class="btn" href="../index.html#ningde">返回宁德山珍</a>
-<p class="note">价格按斤计（银耳包/台除外），下单前请先咨询库存与运费。</p></div></div></main></body></html>
+<div class="buybox"><div class="specs"><button type="button" class="spec on" data-spec="0">天然香菇<small>1 斤装</small></button><button type="button" class="spec" data-spec="1">椴木香菇<small>1 斤装</small></button></div><div class="buyrow"><div class="buyprice" id="buyPrice">¥57<small> / 天然香菇</small></div><span class="qty"><button type="button" id="qtyMinus" aria-label="减少">−</button><output id="buyQty">1</output><button type="button" id="qtyPlus" aria-label="增加">+</button></span><button type="button" class="addbtn" id="addBtn">加入果篮</button></div></div><a class="btn" href="../index.html#ningde">返回宁德山珍</a>
+<p class="note">价格按斤计（银耳包/台除外），下单前请先咨询库存与运费。</p></div></div></main>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="果篮">
+<header><div><h3>我的果篮</h3><p>确认后生成订单，发给店主即可下单</p></div>
+<button class="x" id="closeDrawer" aria-label="关闭果篮">✕</button></header>
+<div id="cartView" style="display:flex;flex-direction:column;flex:1;min-height:0">
+<div class="shipbar" id="shipbar"></div><div class="items" id="cartItems"></div>
+<footer class="dfoot"><div class="totals" id="totals"></div>
+<button class="checkout-btn" id="toOrder">生成订单 →</button></footer></div>
+<div class="orderbox" id="orderView">
+<button class="backlink" id="backToCart">← 返回果篮</button>
+<h4>填写收货信息</h4><p>信息只会出现在你生成的订单文字里，由你亲手发给店主，本页不会保存。</p>
+<label for="fName">收货人姓名</label><input id="fName" type="text" placeholder="如：陈小满" autocomplete="name">
+<label for="fPhone">手机号码</label><input id="fPhone" type="tel" placeholder="用于快递联系" autocomplete="tel">
+<label for="fAddr">收货地址</label><textarea id="fAddr" rows="2" placeholder="省 / 市 / 区 + 街道门牌"></textarea>
+<label for="fNote">备注（可空）</label><input id="fNote" type="text" placeholder="如：放前台">
+<div class="obtns"><button class="btn-ink" id="genOrder">生成订单文字</button></div>
+<div class="ordertext" id="orderText"></div>
+<div class="obtns" id="orderActions" style="display:none">
+<button class="btn-matcha" id="copyOrder">复制订单</button>
+<button class="btn-line" id="dlOrder">下载.txt</button></div></div>
+</aside>
+<div class="toast" id="toast">已加入果篮</div>
+
+<script>
+"use strict";
+var PRODUCT = {"id": "m-xianggu", "name": "天然香菇", "specs": [{"label": "天然香菇", "sub": "1 斤装", "price": 57}, {"label": "椴木香菇", "sub": "1 斤装", "price": 78}]};
+var selSpec = 0, qtySel = 1, thumb = "";
+(function(){ var imgs=document.querySelectorAll(".photos img"); var src=(imgs[1]||imgs[0]||{}).src||"";
+ if(!src) return; var im=new Image(); im.onload=function(){ try{ var c=document.createElement("canvas");
+ var s=Math.min(1,160/Math.max(im.width,im.height)); c.width=Math.round(im.width*s); c.height=Math.round(im.height*s);
+ c.getContext("2d").drawImage(im,0,0,c.width,c.height); thumb=c.toDataURL("image/jpeg",.72);}catch(e){} }; im.src=src; })();
+var cart = {};
+try { cart = JSON.parse(localStorage.getItem("benweiri-cart-v1")||"{}")||{}; } catch(e){ cart={}; }
+function saveCart(){ try{ localStorage.setItem("benweiri-cart-v1", JSON.stringify(cart)); }catch(e){} }
+function money(n){ return "¥"+n; }
+function cartList(){ return Object.keys(cart).map(function(k){return cart[k];}); }
+function cartCount(){ return cartList().reduce(function(a,i){return a+i.qty;},0); }
+function cartSubtotal(){ return cartList().reduce(function(a,i){return a+i.qty*i.price;},0); }
+var toastTimer=null;
+function showToast(h){ var t=document.getElementById("toast"); t.innerHTML=h; t.classList.add("show");
+ clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},2400); }
+function bumpCart(){ var b=document.getElementById("cartBtn"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
+function addToCart(id,name,spec,price,img,qty){ var key=id+"|"+spec;
+ if(cart[key]) cart[key].qty=Math.min(99,cart[key].qty+qty);
+ else cart[key]={key:key,name:name,spec:spec,price:price,img:img,qty:qty};
+ saveCart(); renderCart();
+ showToast("<b>"+name+"</b> · "+spec+" ×"+qty+" 已加入果篮"); bumpCart(); }
+function renderCart(){ var n=cartCount(), sub=cartSubtotal(), list=cartList();
+ var cc=document.getElementById("cartCount"); cc.textContent=n; cc.classList.toggle("show",n>0);
+ var box=document.getElementById("cartItems");
+ if(!list.length){ box.innerHTML='<div class="empty"><div class="big">○</div>果篮还是空的。<br>去挑几味当季的果子吧。</div>'; }
+ else { box.innerHTML=list.map(function(i){
+  return '<div class="item"><img src="'+(i.img||"")+'" alt=""><div><h4>'+i.name+'</h4>'
+  +'<div class="spec-t">'+i.spec+' · '+money(i.price)+'</div>'
+  +'<div class="row2"><span class="qty"><button data-cqty="'+i.key+'|-1" aria-label="减少">−</button><output>'+i.qty+'</output><button data-cqty="'+i.key+'|1" aria-label="增加">+</button></span>'
+  +'<button class="del" data-del="'+i.key+'">移除</button></div></div>'
+  +'<div class="amt">'+money(i.price*i.qty)+'</div></div>'; }).join(""); }
+ var FREE=150, ship=sub===0?0:(sub>=FREE?0:12), sb=document.getElementById("shipbar");
+ if(sub===0) sb.innerHTML="满 <b>¥150</b> 包邮<div class='track'><i style='width:0%'></i></div>";
+ else if(ship===0) sb.innerHTML="已满 ¥150，<b>本单包邮</b><div class='track'><i style='width:100%'></i></div>";
+ else sb.innerHTML="再买 <b>"+money(FREE-sub)+"</b> 就包邮啦<div class='track'><i style='width:"+Math.round(sub/FREE*100)+"%'></i></div>";
+ document.getElementById("totals").innerHTML=
+  '<div class="t"><span>小计</span><span>'+money(sub)+'</span></div>'
+  +'<div class="t"><span>冷链运费</span><span>'+(sub===0?"—":(ship===0?"包邮":money(ship)))+'</span></div>'
+  +'<div class="t grand"><span>合计</span><b>'+money(sub+ship)+'</b></div>';
+ document.getElementById("toOrder").disabled=!list.length; }
+var drawer=document.getElementById("drawer"), scrim=document.getElementById("scrim");
+try{drawer.inert=true;}catch(e){}
+function showCartView(){ document.getElementById("cartView").style.display="flex";
+ document.getElementById("orderView").classList.remove("show"); }
+function openCart(){ try{drawer.inert=false;}catch(e){} drawer.classList.add("open");
+ scrim.classList.add("open"); document.body.style.overflow="hidden"; }
+function closeCart(){ drawer.classList.remove("open"); scrim.classList.remove("open");
+ document.body.style.overflow=""; try{drawer.inert=true;}catch(e){} showCartView(); }
+document.getElementById("cartBtn").addEventListener("click",openCart);
+document.getElementById("closeDrawer").addEventListener("click",closeCart);
+scrim.addEventListener("click",closeCart);
+document.getElementById("cartItems").addEventListener("click",function(e){
+ var q=e.target.closest("[data-cqty]");
+ if(q){ var raw=q.dataset.cqty, ix=raw.lastIndexOf("|"), key=raw.slice(0,ix), d=+raw.slice(ix+1);
+  if(cart[key]){ cart[key].qty+=d; if(cart[key].qty<=0) delete cart[key]; saveCart(); renderCart(); } return; }
+ var del=e.target.closest("[data-del]");
+ if(del){ delete cart[del.dataset.del]; saveCart(); renderCart(); } });
+document.getElementById("toOrder").addEventListener("click",function(){
+ document.getElementById("cartView").style.display="none";
+ document.getElementById("orderView").classList.add("show"); });
+document.getElementById("backToCart").addEventListener("click",showCartView);
+var lastOrder="";
+document.getElementById("genOrder").addEventListener("click",function(){
+ var name=document.getElementById("fName").value.trim(),
+     phone=document.getElementById("fPhone").value.trim(),
+     addr=document.getElementById("fAddr").value.trim(),
+     note=document.getElementById("fNote").value.trim();
+ if(!cartList().length){ showToast("果篮是空的，先挑几味果子吧"); return; }
+ if(!name||!phone||!addr){ showToast("姓名、手机、地址填齐，店主才好发货哦"); return; }
+ var sub=cartSubtotal(), ship=sub>=150?0:12, lines=["新订单","——————————"];
+ cartList().forEach(function(i,ix){ lines.push((ix+1)+". "+i.name+"（"+i.spec+"）× "+i.qty+" "+money(i.price*i.qty)); });
+ lines.push("——————————","小计："+money(sub),"运费："+(ship===0?"包邮":money(ship)),
+  "合计："+money(sub+ship),"——————————","收货人："+name,"手机："+phone,"地址："+addr);
+ if(note) lines.push("备注："+note);
+ lastOrder=lines.join("\n");
+ var ot=document.getElementById("orderText"); ot.textContent=lastOrder; ot.classList.add("show");
+ document.getElementById("orderActions").style.display="flex";
+ showToast("订单已生成，复制后发给店主即可"); });
+document.getElementById("copyOrder").addEventListener("click",function(){
+ function done(){ showToast("订单已复制，去粘贴给店主吧"); }
+ function fb(){ var ta=document.createElement("textarea"); ta.value=lastOrder;
+  document.body.appendChild(ta); ta.select();
+  try{document.execCommand("copy");}catch(e){} document.body.removeChild(ta); }
+ if(navigator.clipboard&&navigator.clipboard.writeText)
+  navigator.clipboard.writeText(lastOrder).then(done,function(){fb();done();});
+ else { fb(); done(); } });
+document.getElementById("dlOrder").addEventListener("click",function(){
+ var blob=new Blob([lastOrder],{type:"text/plain;charset=utf-8"}), a=document.createElement("a");
+ a.href=URL.createObjectURL(blob); a.download="原果序订单.txt"; a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},2000); });
+function paintBuy(){ var s=PRODUCT.specs[selSpec];
+ document.querySelectorAll(".buybox .spec").forEach(function(b,i){ b.classList.toggle("on",i===selSpec); });
+ document.getElementById("buyPrice").innerHTML = s.price
+   ? money(s.price)+"<small> / "+s.label+"</small>" : "价格待确认";
+ document.getElementById("buyQty").textContent=qtySel;
+ var add=document.getElementById("addBtn");
+ add.disabled=!s.price; add.textContent=s.price?"加入果篮":"价格待确认"; }
+document.querySelectorAll(".buybox .spec").forEach(function(b){
+ b.addEventListener("click",function(){ selSpec=+b.dataset.spec; paintBuy(); }); });
+document.getElementById("qtyMinus").addEventListener("click",function(){
+ qtySel=Math.max(1,qtySel-1); paintBuy(); });
+document.getElementById("qtyPlus").addEventListener("click",function(){
+ qtySel=Math.min(20,qtySel+1); paintBuy(); });
+document.getElementById("addBtn").addEventListener("click",function(){
+ var s=PRODUCT.specs[selSpec]; if(!s.price) return;
+ addToCart(PRODUCT.id,PRODUCT.name,s.label,s.price,thumb,qtySel); });
+paintBuy(); renderCart();
+</script>
+</body></html>
