@@ -1,7 +1,7 @@
 // 本味日·原果序 AI客服前端：调用 Cloudflare Worker（Workers AI 免费额度）
 // Worker 部署后把地址填到 ENDPOINT；未填时用本地知识库兜底回答。
 (function(){
-var ENDPOINT = window.BENWEIRI_AI_ENDPOINT || "";
+var ENDPOINT = window.BENWEIRI_AI_ENDPOINT || "https://benweiri-ai-kefu.zxy-reg-api.workers.dev/api/chat";
 var KB = [
  [/红菇/, "特级红菇来自福建宁德，0添加·无农药，¥1020/斤，200克装¥408。"],
  [/羊肚菌/, "羊肚菌来自福建宁德，肉厚款¥390/斤、薄款¥405/斤，200克装¥156/¥162。"],
@@ -36,7 +36,7 @@ function send(){
   var q=inp.value.trim(); if(!q) return; inp.value=""; add("u",q);
   if(!ENDPOINT){ add("a",localAnswer(q)); return; }
   var wait=add("a","思考中…");
-  fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q})})
+  fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:q}]})})
     .then(function(r){return r.json();})
     .then(function(d){ wait.textContent=d.reply||localAnswer(q); })
     .catch(function(){ wait.textContent=localAnswer(q); });
