@@ -3,14 +3,18 @@
 (function(){
 var ENDPOINT = window.BENWEIRI_AI_ENDPOINT || "https://benweiri-ai-kefu.zxy-reg-api.workers.dev/api/chat";
 var KB = [
+ [/200\s*克|200g/i, "200克规格只有四样：牛肝菌¥126、特级红菇¥408、羊肚菌¥156/¥162、竹荪¥84。其他菌菇没有200克规格，如茶树菇¥54/斤。"],
+ [/全家福|组合/, "四序全家福组合¥298，含百香果3斤、台湾黑金刚莲雾2斤、台湾西瓜凤梨2个、荔枝酒500ml×1瓶，全部来自福建漳州漳浦。"],
+ [/礼盒/, "我们没有礼盒装；水果有四序全家福组合¥298，菌菇按规格购买。"],
+ [/菌菇|蘑菇|干货|17\s*品|有哪些/, "宁德菌菇干货共17品：鸡腿菇、牛肝菌、特级红菇、羊肚菌、鹿茸菇、茶树菇、猴头菇、精选笋尖、竹荪、天然香菇、椴木香菇、天然花菇、姬松茸、宁莲子、银耳、椴木黑木耳、虫草花，0添加·无农药。"],
+ [/产地|哪里|两个产地/, "两个产地分开：水果来自福建漳州漳浦，菌菇干货来自福建宁德。菌菇只有一个产地，就是福建宁德。"],
  [/红菇/, "特级红菇来自福建宁德，0添加·无农药，¥1020/斤，200克装¥408。"],
  [/羊肚菌/, "羊肚菌来自福建宁德，肉厚款¥390/斤、薄款¥405/斤，200克装¥156/¥162。"],
+ [/茶树菇/, "茶树菇来自福建宁德，¥54/斤，没有200克规格。"],
  [/百香果/, "百香果（蓝星、钦蜜88）来自福建漳州漳浦，3斤/5斤装。"],
  [/莲雾/, "台湾黑金刚莲雾来自福建漳州漳浦，2斤/4斤装。"],
  [/凤梨|菠萝/, "台湾西瓜凤梨来自福建漳州漳浦，2个/4个装。"],
  [/荔枝酒/, "荔枝酒用乌石荔枝酿造，来自福建漳州漳浦，是本季主打。"],
- [/菌菇|蘑菇|干货/, "宁德菌菇干货共17品：鸡腿菇、牛肝菌、特级红菇、羊肚菌、鹿茸菇、茶树菇、猴头菇、精选笋尖、竹荪、天然香菇、椴木香菇、天然花菇、姬松茸、宁莲子、银耳、椴木黑木耳、虫草花，0添加·无农药。"],
- [/产地|哪里/, "水果来自福建漳州漳浦，菌菇干货来自福建宁德，两个产地分开。"],
  [/发货|快递|配送/, "下单后按订单顺序发货，收货信息可在注册后填写。"],
  [/价格|多少钱/, "各产品价格见详情页，菌菇如红菇¥1020/斤、茶树菇¥54/斤、椴木黑木耳¥63/斤。"]
 ];
@@ -34,6 +38,7 @@ var log=box.querySelector("#bw-ai-log"), inp=box.querySelector("#bw-ai-in");
 function add(cls,txt){ var d=document.createElement("div"); d.className=cls; d.textContent=txt; log.appendChild(d); log.scrollTop=log.scrollHeight; return d; }
 function send(){
   var q=inp.value.trim(); if(!q) return; inp.value=""; add("u",q);
+  for(var i=0;i<KB.length;i++) if(KB[i][0].test(q)){ add("a",KB[i][1]); return; }
   if(!ENDPOINT){ add("a",localAnswer(q)); return; }
   var wait=add("a","思考中…");
   fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[{role:"user",content:q}]})})
